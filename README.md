@@ -6,6 +6,18 @@ Reading Insights 是一个 Codex 技能。它把散落在不同书里的划线�
 
 [快速开始](#快速开始) · [试试这些提问](#试试这些提问) · [查看分析规则](reading-insights/references/analysis.md)
 
+## 年报预览
+
+这六张截图来自同一份翻页版年报，已隐去昵称。点击图片可查看大图。
+
+| 年报封面 | 阅读时长前十 | 阅读主线 |
+| :---: | :---: | :---: |
+| ![年报封面](reading-insights/assets/preview-cover.jpg) | ![阅读时长前十](reading-insights/assets/preview-books.jpg) | ![阅读主线](reading-insights/assets/preview-themes.jpg) |
+
+| 主线拆解 | 不同书籍之间的隐藏联系 | 年度阅读书签 |
+| :---: | :---: | :---: |
+| ![主线拆解](reading-insights/assets/preview-questions.jpg) | ![不同书籍之间的隐藏联系](reading-insights/assets/preview-insight.jpg) | ![年度阅读书签](reading-insights/assets/preview-bookmark.jpg) |
+
 ## 一条阅读主线是怎样出现的
 
 假设你在一本摄影书里记下了“站在哪里决定画面里有什么”，又在一本历史书旁写下“这段往事是谁讲的？当时还有谁在场？”
