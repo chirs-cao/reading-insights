@@ -2,7 +2,9 @@
 
 **这一年，翻过这么多本书，你一直想弄明白什么？**
 
-Reading Insights 是一个 Codex 技能。它把散落在不同书里的划线、想法和书评放在一起，找出你反复追问的问题，再回到书中寻找答案。你可以先在对话里看一份阅读复盘，也可以生成一本能翻页、能离线打开的 HTML 年报。
+Reading Insights 是一款主要面向微信读书的阅读分析技能。它把散落在不同书里的划线、想法和书评放在一起，找出你反复追问的问题，再回到书中寻找答案。你可以先在对话里看一份阅读复盘，也可以生成一本能翻页、能离线打开的 HTML 年报。
+
+你可以在支持 Agent Skills 的 AI 工具中安装它。如果你在其他平台读书，也可以直接上传书单、摘录或个人笔记。
 
 [快速开始](#快速开始) · [试试这些提问](#试试这些提问) · [查看分析规则](reading-insights/references/analysis.md)
 
@@ -34,29 +36,39 @@ Reading Insights 是一个 Codex 技能。它把散落在不同书里的划线�
 
 ## 快速开始
 
-### 1. 安装技能
+### 1. 安装 Reading Insights
 
-在 Codex 中发送下面这段话。
+如果你的 AI 工具支持从 GitHub 安装技能，可以把这段话发给它。
 
-```text
-请使用 $skill-installer 安装 https://github.com/chirs-cao/reading-insights/tree/main/reading-insights 目录下的技能。安装后请检查 SKILL.md、references、assets 和 scripts 是否齐全。
-```
+> 请帮我安装 https://github.com/chirs-cao/reading-insights/tree/main/reading-insights 里的 Reading Insights 技能，并检查 SKILL.md、references、assets 和 scripts 是否齐全。
 
-也可以在仓库首页选择 **Code → Download ZIP**。解压后，把包含 [SKILL.md](reading-insights/SKILL.md) 的内层 `reading-insights` 文件夹完整复制到 `~/.agents/skills/` 下。重启 Codex 后，在新对话中输入 `$reading-insights` 即可调用。
+也可以在仓库首页选择 **Code → Download ZIP**。解压后，按照所用工具的安装说明，导入包含 [SKILL.md](reading-insights/SKILL.md) 的内层 `reading-insights` 文件夹。
 
-### 2. 选择一种方式提供阅读记录
+### 2. 选择阅读数据来源
 
-| 你手上的材料 | 如何开始 |
-| --- | --- |
-| 微信读书账号 | 另行安装并授权 `weread-skills`，再让 Codex 读取指定时段的记录。这个仓库只包含分析和报告生成工具。 |
-| 导出的书单、划线或笔记 | 直接将文件提供给 Codex，尽量保留书名、日期，并把原文和自己的想法分开。 |
-| 只有书名、日期和阅读时长 | 可以回顾阅读分布和再次打开的书。要了解自己为什么改变看法，还需要当时写下的想法。 |
+**使用微信读书**
+
+要直接读取账号里的记录，请先安装腾讯的 [微信读书 Skills](https://github.com/Tencent/WeChatReading)。如果电脑上已有 `npx`，可以在终端运行下面的命令。
+
+~~~bash
+npx skills add Tencent/WeChatReading -g
+~~~
+
+然后前往[微信读书授权页面](https://weread.qq.com/r/weread-skills)获取 API Key，按官方说明在本地设置环境变量 `WEREAD_API_KEY`。配置完成后，微信读书 Skills 负责获取阅读统计、划线和笔记，Reading Insights 负责分析这些记录并生成报告。
+
+**直接上传阅读记录**
+
+如果你已有导出的文件，或者平时在其他平台读书，可以跳过微信读书的安装和授权，直接把书单、摘录、书评或笔记上传到对话中。尽量保留书名和日期，并把书中原文和自己的想法分开。
+
+只有书名和阅读时长，也能看出你在哪些书上花了最多时间。如果想回顾自己的看法如何变化，最好再附上不同时期写下的笔记。
 
 ### 3. 生成第一份报告
 
-> 用 $reading-insights 分析我今年的阅读记录。先告诉我数据覆盖到哪一天，再找出我反复思考的问题。每条主线都请列出书籍和具体依据，最后帮我生成一份可离线打开的 HTML 年报。
+> 请用 Reading Insights 分析我今年的微信读书记录，找出我反复思考的问题。每条主线都请列出书籍和具体依据，最后帮我生成一份可离线打开的 HTML 年报。
 
-生成互动报告需要 **Python 3.9 或更高版本**。渲染脚本只使用 Python 标准库。打开生成的 HTML 文件，就能用滑动、滚轮或方向键翻页，通过目录跳转，并把最后一页的阅读书签保存为图片。
+如果已上传文件，把“我今年的微信读书记录”换成“我上传的阅读记录”即可。
+
+生成互动报告需要 AI 工具能运行 **Python 3.9 或更高版本**。渲染脚本只使用 Python 标准库。打开生成的 HTML 文件，就能用滑动、滚轮或方向键翻页，通过目录跳转，并把最后一页的阅读书签保存为图片。
 
 ## 报告里能看到什么
 
@@ -75,7 +87,7 @@ Reading Insights 是一个 Codex 技能。它把散落在不同书里的划线�
 
 **先看主线，再决定是否生成年报**
 
-> 用 $reading-insights 看看我过去半年的笔记。哪些问题隔了几个月又出现了？请附书名和日期，先不生成网页。
+> 用 Reading Insights 看看我过去半年的笔记。哪些问题隔了几个月又出现了？请附书名和日期，先不生成网页。
 
 **找出自己改变看法的时刻**
 
@@ -87,7 +99,7 @@ Reading Insights 是一个 Codex 技能。它把散落在不同书里的划线�
 
 ## 分享前请检查
 
-年报可能包含你的昵称、阅读日期和笔记原话。分享文件前，可以让 Codex 另存一份匿名版，去掉昵称和私人引文。请勿把账号凭据、原始导出文件或私人报告提交到公开仓库。
+年报可能包含你的昵称、阅读日期和笔记原话。分享文件前，可以让 AI 助手 另存一份匿名版，去掉昵称和私人引文。请勿把账号凭据、原始导出文件或私人报告提交到公开仓库。
 
 ## 了解实现
 
